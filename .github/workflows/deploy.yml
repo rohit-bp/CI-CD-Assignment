@@ -1,0 +1,78 @@
+name: Validate and Deploy Website
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: CI - Validate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check that index.html exists
+        run: |
+          if [ -f "starter-project/index.html" ]; then
+            echo "PASS: starter-project/index.html exists."
+          else
+            echo "FAIL: starter-project/index.html was not found."
+            exit 1
+          fi
+
+      - name: Check that index.html is not empty
+        run: |
+          if [ -s "starter-project/index.html" ]; then
+            echo "PASS: starter-project/index.html is not empty."
+          else
+            echo "FAIL: starter-project/index.html is empty."
+            exit 1
+          fi
+
+      - name: Check that index.html contains a title element
+        run: |
+          if grep -qiE '<title[^>]*>[^<]*[^[:space:]<][^<]*</title>' "starter-project/index.html"; then
+            echo "PASS: HTML <title> element found and not empty."
+          else
+            echo "FAIL: Missing or empty HTML <title> element in starter-project/index.html."
+            exit 1
+          fi
+
+  deploy:
+    name: CD - Deploy to GitHub Pages
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './starter-project'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
