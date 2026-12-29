@@ -45,7 +45,7 @@ jobs:
   deploy:
     name: CD - Deploy to GitHub Pages
     needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/test/ci-cd-validation'
     runs-on: ubuntu-latest
 
     permissions:
