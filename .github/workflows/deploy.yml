@@ -1,8 +1,13 @@
 name: Deploy to github pages
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Index.html checks"]
+    types:
+      - completed
     branches: [main]
+  # push:
+  #   branches: [main]
   workflow_dispatch:
 
 permissions:
