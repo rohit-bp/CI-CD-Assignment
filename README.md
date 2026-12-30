@@ -8,6 +8,44 @@
 | **Required Tools** | Git, GitHub, GitHub Actions, HTML5, CSS3 |
 | **Cloud Account Required** | No |
 
+
+
+**Website url:** https://abhishekmaher6699.github.io/CI-CD-Assignment/
+
+**Fork url:** https://github.com/abhishekmaher6699/CI-CD-Assignment
+
+## What i did:
+- Created a .github/workflows/deploy.yml file that contains the workflow code.
+- The flow runs on push on the main branch.
+- It checks whether the file exists, if it is empty and if the `<title>` tag exists using Bash script in the yml file.
+- Introduced intentional failures to see pipeline failure by removing the title tag
+- Made a new version of the age (v1.1.0). Then reverted it back.
+- Configured the github pages to work with github actions
+- Deployed the web page!
+
+
+# Successful Workflow
+
+![Successful Workflow](./images/succesful_workflow.png)
+
+# Failed Workflow
+
+![Failed Workflow](./images/failed_Workflow.png)
+
+# New Version Workflow
+
+![New Version Workflow](./images/update.png)
+
+# Rollback Demo
+
+![Rollback Workflow](./images/revert.png)
+
+![Rollback Flow](./images/rollback_flow.png)
+
+# Live Website
+
+![Live Website](./images/page.png)
+
 ### Learning Objectives
 
 1. Git and GitHub.
@@ -88,6 +126,7 @@ Create your workflow at:
 - Check that `starter-project/index.html` is not empty.
 - Check that `starter-project/index.html` contains an HTML `<title>` element.
 - Fail the workflow if any validation fails.
+
 
 ### CD Deployment Requirements
 
