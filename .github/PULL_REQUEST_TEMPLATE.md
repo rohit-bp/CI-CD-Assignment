@@ -1,11 +1,11 @@
 ### Assignment Submission
 
 **Intern Details**
-- Name:
-- GitHub Username:
+- Name: Ishita Khandelwal
+- GitHub Username: whatisanolive
 
 **Repository Information**
-- Fork Repository URL:
+- Fork Repository URL: https://github.com/whatisanolive/CI-CD-Assignment/tree/ishita
 - Live Website URL:
 
 **Implementation Checklist**
