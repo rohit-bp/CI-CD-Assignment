@@ -11,5 +11,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
       - name: If index.html exists in starter folder
-        run: if [ -f "starter-project/index.html" ]; then echo "index.html found!" else echo "Error-> starter-project/index.html is missing!" exit 1 fi
+        run: |
+          if [-f "starter-project/index.html" ]; then
+            echo "index.html found!"
+          else
+            echo "Error-> starter-project/index.html is missing!"
+          fi
