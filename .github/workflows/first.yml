@@ -14,7 +14,7 @@ jobs:
 
       - name: If index.html exists in starter folder
         run: |
-          if [-f "starter-project/index.html" ]; then
+          if [-f "starter-project/index2.html" ]; then
             echo "index.html found!"
           else
             echo "Error-> starter-project/index.html is missing!"
