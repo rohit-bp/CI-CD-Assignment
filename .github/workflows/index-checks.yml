@@ -1,0 +1,33 @@
+name: Index.html checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout index.html
+        uses: actions/checkout@v4
+
+      - name: 1. check if index.html is not empty
+        run: |
+          if [ -s "starter-project/index.html" ]; then
+            echo "Pass: starter-project/index.html is not empty."
+          else
+            echo "Fail: starter-project/index.html is empty"
+            exit 1
+          fi
+
+      - name: 3. Check if index.html has a <title> tag
+        run: |
+          if grep -qi "<title>.*</title>" "starter-project/index.html"; then
+            echo "Pass: <title> tag found."
+          else
+            echo "<title> tag not found, or is incomplete"
+            exit 1
+          fi
+
