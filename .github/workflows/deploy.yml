@@ -1,0 +1,52 @@
+name: CI-CD Pipeline
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+
+  validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check that index.html exists
+        run: test -f starter-project/index.html
+
+      - name: Check that index.html is not empty
+        run: test -s starter-project/index.html
+
+      - name: Check for a title element
+        run: grep -qi "<title>" starter-project/index.html
+
+  deploy:
+
+    needs: validate
+
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+      
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: starter-project
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
