@@ -1,0 +1,72 @@
+name: Validate Push
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Files and HTML
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: |
+          if [ ! -f "starter-project/index.html" ]; then
+            echo "ERROR: index.html does not exist!"
+            exit 1
+          fi
+
+          echo "OK: index.html exists"
+
+      - name: Check index.html is not empty
+        run: |
+          if [ ! -s "starter-project/index.html" ]; then
+            echo "ERROR: index.html is empty"
+            exit 1
+          fi
+          echo "OK: index.html is not empty"
+
+      - name: Check title tag exists
+        run: |
+          if ! grep -Eiq '<title([[:space:]>])' starter-project/index.html; then
+            echo "ERROR: Missing title tag"
+            exit 1
+          fi
+          echo "OK: <title> exists in index.html"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: starter-project
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

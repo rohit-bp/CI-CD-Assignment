@@ -2,11 +2,11 @@
 
 ## 1. Assignment Overview
 
-| Detail | Information |
-| --- | --- |
-| **Assignment Title** | From Code to Deployment |
-| **Required Tools** | Git, GitHub, GitHub Actions, HTML5, CSS3 |
-| **Cloud Account Required** | No |
+| Detail                     | Information                              |
+| -------------------------- | ---------------------------------------- |
+| **Assignment Title**       | From Code to Deployment                  |
+| **Required Tools**         | Git, GitHub, GitHub Actions, HTML5, CSS3 |
+| **Cloud Account Required** | No                                       |
 
 ### Learning Objectives
 
