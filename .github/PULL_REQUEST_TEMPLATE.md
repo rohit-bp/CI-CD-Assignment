@@ -5,8 +5,8 @@
 - GitHub Username: whatisanolive
 
 **Repository Information**
-- Fork Repository URL: https://github.com/whatisanolive/CI-CD-Assignment/tree/ishita
-- Live Website URL:
+- Fork Repository URL: https://github.com/whatisanolive/CI-CD-Assignment/tree/main
+- Live Website URL: https://whatisanolive.github.io/CI-CD-Assignment/
 
 **Implementation Checklist**
 
