@@ -1,0 +1,59 @@
+name: Personal Portfolio CI CD
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Check index page exists 
+        run: test -f starter-project/index.html
+
+      - name: Check index page is not empty
+        run: test -s starter-project/index.html
+
+      - name: Check index page contains title tag
+        run: grep -qi '<title>.*</title>' starter-project/index.html
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: 
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    steps:
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Configure pages
+        uses: actions/configure-pages@v6
+
+      - name: upload website
+        uses: actions/upload-pages-artifact@v5
+        with: 
+          path: starter-project
+
+      - name: Deploy to github pages
+        id: deployment
+        uses: actions/deploy-pages@v5

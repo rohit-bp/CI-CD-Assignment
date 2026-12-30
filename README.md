@@ -142,3 +142,6 @@ Submit your assignment by opening a Pull Request:
 Fill out the Pull Request template completely and attach your screenshots/evidence.
 
 Do **not** submit through Google Drive or email. All source code, workflow files, and documentation must be in your fork.
+
+
+My CI/CD pipeline uses GitHub Actions to automatically validate and deploy my website whenever code is pushed to the repository. It first checks whether the index.html file exists, is not empty, and contains a title element. If all validations pass, the deployment job runs only for changes pushed to the main branch. It then checks out the repository, configures GitHub Pages, uploads the starter-project directory as a deployment artifact, and deploys it to GitHub Pages. This ensures that only validated changes from the main branch are automatically published.
