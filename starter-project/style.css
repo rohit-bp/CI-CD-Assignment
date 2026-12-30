@@ -5,8 +5,8 @@
    ========================================================= */
 
 :root {
-  --bg-color: #f4f7fb;
-  --surface-color: #ffffff;
+  --bg-color: #302e2b;
+  --surface-color: #ebecd0;
   --text-primary: #1e293b;
   --text-secondary: #475569;
   --accent-color: #2563eb;
@@ -51,7 +51,7 @@ body {
 .version-badge {
   display: inline-block;
   background-color: var(--accent-soft);
-  color: var(--accent-color);
+  color: #11ece1;
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.25rem 0.75rem;
@@ -69,7 +69,7 @@ body {
 .tagline {
   font-size: 1.05rem;
   font-weight: 500;
-  color: var(--accent-color);
+  color: #11ece1;
   margin-bottom: 1rem;
 }
 
@@ -110,9 +110,9 @@ body {
 }
 
 .skills-list li {
-  background-color: var(--bg-color);
+  background-color: #739552;
   border: 1px solid var(--border-color);
-  color: var(--text-primary);
+  color: black;
   font-size: 0.92rem;
   font-weight: 500;
   padding: 0.4rem 0.9rem;
@@ -121,6 +121,7 @@ body {
 }
 
 .skills-list li:hover {
+  color: #11ece1;
   border-color: var(--accent-color);
   transform: translateY(-1px);
 }
